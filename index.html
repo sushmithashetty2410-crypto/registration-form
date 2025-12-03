@@ -78,4 +78,124 @@
             font-size: 18px;
             font-weight: 500;
             border-radius: 12px;
-            cursor:
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #ff9933, #ff6600); /* reverse gradient */
+            box-shadow: 0 6px 18px rgba(255,102,0,0.3);
+        }
+
+        .success {
+            width: 520px;
+            background: #fff;
+            padding: 40px;
+            margin: 30px auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid #ff6600; /* new accent */
+            margin: 15px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="formPage">
+        <h2>Registration Form</h2>
+
+        <form id="regForm">
+            <label>Full Name</label>
+            <input id="name" type="text" required placeholder="Jane Doe">
+
+            <label>Email</label>
+            <input id="email" type="email" required placeholder="example@mail.com">
+
+            <label>Phone</label>
+            <input id="phone" type="text" required placeholder="+91 9876543210">
+
+            <label>Gender</label>
+            <select id="gender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Date of Birth</label>
+            <input id="dob" type="date" required>
+
+            <label>Address</label>
+            <input id="address" type="text" required placeholder="123, Street, City">
+
+            <label>Upload Photo</label>
+            <input id="photo" type="file" accept="image/*" required>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("regForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let gender = document.getElementById("gender").value;
+            let dob = document.getElementById("dob").value;
+            let address = document.getElementById("address").value;
+
+            let photoFile = document.getElementById("photo").files[0];
+            let photoURL = URL.createObjectURL(photoFile);
+
+            document.body.innerHTML = `
+                <div class="success">
+                    <h2 class="center">🎉 Registration Successful</h2>
+
+                    <div class="center">
+                        <img src="${photoURL}" class="profile-img">
+                    </div>
+
+                    <p><strong>Name:</strong> ${name}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Phone:</strong> ${phone}</p>
+                    <p><strong>Gender:</strong> ${gender}</p>
+                    <p><strong>Date of Birth:</strong> ${dob}</p>
+                    <p><strong>Address:</strong> ${address}</p>
+
+                    <br>
+                    <div class="center">
+                        <a href="index.html">
+                            <button>Back to Form</button>
+                        </a>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
